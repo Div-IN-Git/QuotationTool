@@ -2,7 +2,6 @@ import os, json, datetime, traceback
 from tkinter import Tk, ttk, Label, Entry, Button, StringVar, DoubleVar, IntVar, Checkbutton, filedialog, messagebox, Toplevel, Text
 from docx import Document
 
-# Optional PDF conversion (works when MS Word installed on Windows/Mac)
 try:
     from docx2pdf import convert as docx_to_pdf
     DOCX2PDF_AVAILABLE = True
@@ -13,7 +12,7 @@ SETTINGS_PATH = "settings.json"
 TERMS_JSON_PATH = "terms.json"
 TEMPLATE_PATH = "template.docx"
 
-# ---------- Utilities ----------
+#Utilities
 def load_settings():
     with open(SETTINGS_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
@@ -43,7 +42,7 @@ def replace_placeholders(doc: Document, mapping: dict):
         for k, v in mapping.items():
             if k in text:
                 text = text.replace(k, v)
-        # wipe runs and replace with a single run to avoid run-splitting issues
+# wipe runs and replace with a single run to avoid run-splitting issues
         for r in paragraph.runs:
             r.text = ""
         if paragraph.runs:
@@ -80,13 +79,13 @@ def fill_terms_from_json(doc: Document, terms_data: dict):
                         # clear existing paragraphs in this cell
                         for p in list(cell.paragraphs):
                             p.text = ""
-                        # split content into paragraphs on single newline; preserve blank lines
+                        # split content into paragraphs on single newline preserve blank lines
                         lines = content.splitlines()
                         # If content empty, leave cell blank
                         if not content.strip():
                             cell.paragraphs[0].text = ""
                         else:
-                            # first paragraph gets first non-empty line, subsequent lines become new paragraphs
+                            # first paragraph gets first nonempty line, subsequent lines become new paragraphs
                             added = False
                             for line in lines:
                                 # create a new paragraph for each line
@@ -100,7 +99,7 @@ def fill_terms_from_json(doc: Document, terms_data: dict):
                                     pass
                         break  # done with this cell (one placeholder per cell)
 
-# ---------- Calculation ----------
+#Calculation
 def compute_totals(kw, price_per_kw, use_special_80k, manual_discount, gst_rate, special_amount):
     base = kw * price_per_kw
     inflated_extra = special_amount if use_special_80k else 0.0
@@ -125,7 +124,7 @@ def compute_totals(kw, price_per_kw, use_special_80k, manual_discount, gst_rate,
         "grand_total": round(grand_total, 1)
     }
 
-# ---------- GUI ----------
+#GUI
 class QuoterApp:
     def __init__(self, root):
         self.root = root
@@ -133,7 +132,7 @@ class QuoterApp:
         self.settings = load_settings()
         ensure_output(self.settings.get("output_folder", "./output"))
 
-        # Vars
+        #Vars
         self.customer_name = StringVar()
         self.customer_address = StringVar()
         self.customer_phone = StringVar()
@@ -147,7 +146,7 @@ class QuoterApp:
         self.use_special = IntVar(value=1)
         self.special_amount = DoubleVar(value=80000.0)
 
-        # Layout
+        #Layout
         r = 0
         Label(root, text="Customer Name").grid(row=r, column=0, sticky="w"); Entry(root, textvariable=self.customer_name, width=50).grid(row=r, column=1); r+=1
         Label(root, text="Customer Address").grid(row=r, column=0, sticky="w"); Entry(root, textvariable=self.customer_address, width=50).grid(row=r, column=1); r+=1
@@ -244,7 +243,7 @@ class QuoterApp:
                 return
             doc = Document(TEMPLATE_PATH)
 
-            # load JSON terms and fill them into the right-hand cells
+            #filling json 
             terms_data = load_terms_json()
             fill_terms_from_json(doc, terms_data)
 
