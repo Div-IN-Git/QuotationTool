@@ -1,10 +1,10 @@
 {
-  "company_name": "Guddu Solar",
-  "company_address": "B-401 3rd Floor, Nehru Ground, Faridabad, 121001",
-  "company_phone": "+91 8448304572",
-  "company_email": "info@guddusolar.com",
+  "company_name": "company name",
+  "company_address": "xyz",
+  "company_phone": "+91 0000000000",
+  "company_email": "ixyz@gmail.com",
   "gst_rate": 0.138,
-  "output_folder": "D:/1_Python_database/Programs/QuotationMaker/output",
+  "output_folder": "",
   "default_price_basis": "exclusive",
   "pdf_engine": "docx2pdf"
 }
